@@ -1,24 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+import Login from "./pages/components/login";
+import ProductList from "./pages/components/ProductList";
+import ProductForm from "./pages/components/ProductForm";
+
+function Dashboard() {
+  const [productToEdit, setProductToEdit] = useState(null);
+
+  const handleEdit = (product) => {
+    setProductToEdit(product);
+  };
+
+  const reload = () => {
+    setProductToEdit(null);
+  };
+
+  return (
+    <div>
+      <h1>Dashboard - Zapatería</h1>
+      <ProductForm productToEdit={productToEdit} onSave={reload} />
+      <ProductList onEdit={handleEdit} />
+    </div>
+  );
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
   );
 }
 
