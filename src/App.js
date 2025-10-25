@@ -3,7 +3,7 @@ import { Routes, Route } from "react-router-dom";
 
 // Páginas
 import Login from "./pages/components/login";
-import Dashboard from "./pages/Dashboard"; // ahora está en su propio archivo
+import Dashboard from "./pages/Dashboard";
 
 function App() {
   return (
